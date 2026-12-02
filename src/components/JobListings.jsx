@@ -28,7 +28,7 @@ const JobListings = ({ isHome = false }) => {
   const apiUrl = isHome
   ? `${import.meta.env.VITE_API_URL}/jobs?_page=1&_per_page=3`
   : `${import.meta.env.VITE_API_URL}/jobs`;
-
+  console.log(apiUrl);
 const [jobs, setJobs] = useState([]);
 const [loading, setLoading] = useState(true);
 
