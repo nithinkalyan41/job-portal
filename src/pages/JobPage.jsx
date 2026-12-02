@@ -122,11 +122,17 @@ const JobPage = ({deleteJob}) => {
     </>
   );
 };
-
+const API_URL = import.meta.env.VITE_API_URL;
 const jobLoader = async ({ params }) => {
-  const res = await fetch(`/api/jobs/${params.id}`);
-  const data = await res.json();
-  return data;
+  const res = await fetch(`${API_URL}/jobs/${params.id}`);
+
+  if (!res.ok) {
+    throw new Response("Job not found", {
+      status: res.status,
+    });
+  }
+
+  return res.json();
 };
 
 export { JobPage as default, jobLoader };
