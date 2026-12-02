@@ -12,7 +12,7 @@ export default defineConfig({
     port:3000,
     proxy:{
       '/api':{
-        target:'http://localhost:8000',
+        target:'https://jobportal-react-project.onrender.com',
         changeOrigin:true,
         rewrite:(path) => path.replace(/^\/api/,''),
       }

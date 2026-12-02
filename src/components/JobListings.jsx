@@ -4,26 +4,56 @@ import Spinner from "./Spinner";
 
 const JobListings = ({ isHome = false }) => {
   // const jobLisitings = isHome ? jobs.slice(0,3) : jobs;
-  const apiUrl = isHome ? "/api/jobs?_page=1&_per_page=3" : "/api/jobs";
-  const [jobs, setJobs] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // const apiUrl = isHome ? "/api/jobs?_page=1&_per_page=3" : "/api/jobs";
+  // const [jobs, setJobs] = useState([]);
+  // const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const fetchJobs = async () => {
-      try {
-        const res = await fetch(apiUrl);
-        console.log(res);
-        const json = await res.json();
-        const data = json.data ?? json;
-        setJobs(data);
-      } catch (error) {
-        console.log("Error fetching data", error);
-      } finally {
-        setLoading(false);
+  // useEffect(() => {
+  //   const fetchJobs = async () => {
+  //     try {
+  //       const res = await fetch(apiUrl);
+  //       console.log(res);
+  //       const json = await res.json();
+  //       const data = json.data ?? json;
+  //       setJobs(data);
+  //     } catch (error) {
+  //       console.log("Error fetching data", error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+  //   fetchJobs();
+  // }, []);
+
+  const apiUrl = isHome
+  ? `${import.meta.env.VITE_API_URL}/jobs?_page=1&_per_page=3`
+  : `${import.meta.env.VITE_API_URL}/jobs`;
+
+const [jobs, setJobs] = useState([]);
+const [loading, setLoading] = useState(true);
+
+useEffect(() => {
+  const fetchJobs = async () => {
+    try {
+      const res = await fetch(apiUrl);
+
+      if (!res.ok) {
+        throw new Error("Failed to fetch jobs");
       }
-    };
-    fetchJobs();
-  }, []);
+
+      const json = await res.json();
+      const data = json.data ?? json;
+
+      setJobs(data);
+    } catch (error) {
+      console.log("Error fetching data", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchJobs();
+}, [apiUrl]);
   return (
     <>
       <section className="bg-blue-50 px-4 py-10">
